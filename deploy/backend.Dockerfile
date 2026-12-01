@@ -1,5 +1,5 @@
 # Контекст сборки — корень репозитория (см. docker-compose.yml).
-FROM python:3.12-slim AS base
+FROM python:3.15-slim AS base
 COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -24,7 +24,7 @@ ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-install-project
 CMD ["pytest", "-q"]
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 RUN apt-get update && apt-get upgrade -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 RUN groupadd --system --gid 10001 app && useradd --system --uid 10001 --gid app --home-dir /app app \

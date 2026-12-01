@@ -1,5 +1,5 @@
 # VK-бот (bots/). Контекст сборки — корень репозитория (см. docker-compose.yml, сервис vk-bot).
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /bin/uv
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
@@ -11,7 +11,7 @@ COPY bots/pyproject.toml bots/uv.lock bots/.python-version ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --extra server --no-install-project
 COPY bots/ ./
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 RUN groupadd --system --gid 10001 app \
     && useradd --system --uid 10001 --gid app --home-dir /app app \
     && mkdir -p /data && chown app:app /data && chmod 700 /data
