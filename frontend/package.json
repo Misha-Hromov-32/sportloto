@@ -34,7 +34,7 @@
     "react-dom": "^19.3.1",
     "react-easy-crop": "5.5.7",
     "react-leaflet": "^5.0.0",
-    "react-router": "~7.18.4"
+    "react-router": "~7.18.8"
   },
   "overrides": {
     "path-to-regexp": "^8.4.0",
